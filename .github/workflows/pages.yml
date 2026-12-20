@@ -32,6 +32,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy the three public demo files
+      - name: Deploy the portfolio and interactive demo
         id: deployment
         uses: actions/deploy-pages@v4

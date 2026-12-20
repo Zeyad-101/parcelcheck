@@ -4,7 +4,7 @@
 
 A shopper replies, “Yes, but change the size to XL.” Which order did they approve? ParcelCheck updates the quote, rejects the old confirmation button and waits for the shopper to approve the new size.
 
-[**Try the interactive demo**](https://zeyad-101.github.io/parcelcheck/) · [Video walkthrough](https://zeyad-101.github.io/parcelcheck/ParcelCheck.webm) · [Case study](portfolio/CASE-STUDY.md) · [Local setup](pilot/README.md) · [n8n workflow](pilot/workflow.json)
+[**View the portfolio**](https://zeyad-101.github.io/parcelcheck/portfolio/) · [Try the interactive demo](https://zeyad-101.github.io/parcelcheck/) · [Video walkthrough](https://zeyad-101.github.io/parcelcheck/ParcelCheck.webm) · [Case study](portfolio/CASE-STUDY.md) · [Local setup](pilot/README.md) · [n8n workflow](pilot/workflow.json)
 
 ![ParcelCheck interactive order simulator showing a size change in Cairo](portfolio/preview.png)
 
@@ -64,6 +64,6 @@ npm run check
 
 Node 24 is sufficient for this check. It rebuilds the exports and the public site, checks the synthetic replay, tests the order and intent rules, and verifies the public file list. No npm packages are required. The optional browser tests use Python Playwright with Chromium. Run `python portfolio/test.py` after the build. The [pilot guide](pilot/README.md) covers integration tests and local dependencies.
 
-For GitHub Pages, choose **GitHub Actions** as the Pages source, then run **Publish portfolio** manually from the default branch. The workflow publishes only the demo, report and video from `dist/`. Keep the local backend private. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+For GitHub Pages, choose **GitHub Actions** as the Pages source, then run **Publish portfolio** manually from the default branch. The workflow publishes only the portfolio entry, its screenshots and cover, the demo, report and video from `dist/`. Keep the local backend private. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 The project demonstrates simulated scenarios. It does not establish conversion gains, shipping savings or production readiness.

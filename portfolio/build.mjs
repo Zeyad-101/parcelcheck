@@ -10,3 +10,7 @@ mkdirSync(file('dist'),{recursive:true})
 writeFileSync(file('dist/index.html'),page.replace('pilot/ParcelCheck.webm','ParcelCheck.webm').replace('href="index.html"','href="report.html"'))
 copyFileSync(file('pilot/ParcelCheck.webm'),file('dist/ParcelCheck.webm'))
 writeFileSync(file('dist/report.html'),read('index.html').replace('href="demo.html"','href="index.html"'))
+mkdirSync(file('dist/portfolio'),{recursive:true})
+for(const asset of ['index.html','size-change.png','address-hold.png','review-queue.png','cover.png']){
+  copyFileSync(file('portfolio/entry/'+asset),file('dist/portfolio/'+asset))
+}
