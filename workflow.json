@@ -1,0 +1,210 @@
+{
+  "name": "COD Desk | Offline replay",
+  "id": "CodDemoReplay001",
+  "active": false,
+  "nodes": [
+    {
+      "id": "cod-0",
+      "name": "Run offline demo",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {},
+      "notes": ""
+    },
+    {
+      "id": "cod-1",
+      "name": "50 demo checkouts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        230,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Synthetic events. Minutes from checkout stand in for the scheduler.\nconst markets = [\n ['EG','EGP',650,'Mariam','Cairo'],\n ['IN','INR',1499,'Aarav','Mumbai'],\n ['ES','EUR',39,'Lucía','Madrid']\n]\nconst scenarios = {\n 1042:['edit','old','confirm','confirm','repeat','notice','notice'],\n 1043:['2h','2h','6h'],1044:['confirm'],1045:['stop','6h'],\n 1046:['cancel','question'],1047:[],1048:[],1049:['later'],1050:[],\n 1051:['question'],1052:['6h'],1053:['edit'],1054:['cancel'],\n 1055:['cancel'],1056:['confirm','refused'],1057:['confirm','refused'],\n 1058:['confirm','notice'],1059:['2h'],1060:['cancel'],1061:['edit','confirm','delivered']\n}\nreturn Array.from({length:50},(_,i)=>{\n const id=1042+i\n const [market,currency,total,name,city]=markets[id===1050?0:i%3]\n const phone='demo-'+({1047:1044,1050:1045}[id]??id)\n const actions=scenarios[id]??['confirm','delivered']\n return {json:{id,market,currency,total,name,city,phone,store:market+'-fashion',\n  deliveryMinute:id===1042?2880:null,created:id===1050?90:i,reachable:id!==1048,addressComplete:id!==1044,\n  events:actions.map((type,j)=>({\n   key:id+'-'+(type==='repeat'?2:j),type:type==='repeat'?'confirm':type,\n   minute:({'2h':120,'6h':360,notice:1440,delivered:2880,refused:2880})[type]??j+1,\n   phone,order:id,revision:type==='old'?1:actions.includes('edit')?2:1,\n   cancelReason:type==='cancel'?({1046:'Changed mind',1054:'Changed mind',1055:'Price',1060:'Changed mind'})[id]:null,\n   fixture:type==='edit'?{intent:'edit',size:'XL'}:null\n  }))}}\n})"
+      },
+      "notes": "Why Code: Generate nested event sequences with a virtual clock."
+    },
+    {
+      "id": "cod-2",
+      "name": "Replay customer events",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        470,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// One chronological simulation. Provider intents are fixtures, never model calls.\nconst copy={\n EG:['هودي أسود','أكد الأوردر','تعديل','إلغاء','ايوه بس غير المقاس لـ XL','لسه مستنيين تأكيدك','مش هكون موجود بكرة','التوصيل بكام؟','أوردر حضرتك هيوصل بكرة','تم التأكيد'],\n IN:['Black hoodie','Confirm','Edit','Cancel','Yes but switch to XL','Please confirm your order','Can we change the date?','What is the delivery fee?','Delivery is tomorrow','Confirmed'],\n ES:['Sudadera negra','Confirmar','Editar','Cancelar','Sí, pero cambia a XL','¿Confirmas tu pedido?','Mañana no puedo','¿Cuánto cuesta el envío?','Tu pedido llega mañana','Confirmado']\n}\nconst orders=[], last=new Map(), blocked=new Set(), seen=new Set()\nfor(const {json:input} of $input.all()){\n const {events,...data}=input\n const o={...data,size:'L',revision:1,confirmed:false,bookings:[],messages:[],history:[],state:'Pending',reason:''}\n const [product,yes,edit,cancel,change,reminder,later,question,notice,done]=copy[o.market]\n const contact=o.store+'/'+o.phone\n let at=0, reminded=false, notified=false\n const log=label=>o.history.push({at,label})\n const say=(text,incoming=false)=>{if(incoming||!blocked.has(contact))o.messages.push({at,text,incoming})}\n const summary=()=>say([product+' × 1 · '+o.size,o.total+' '+o.currency,[yes,edit,cancel].join('   /   ')].join('\\n'))\n const hold=reason=>{o.reason=reason;o.state='Review';log(reason)}\n log('Checkout received')\n if(blocked.has(contact)){o.state='Opted out';log('Contact suppressed')}\n else if(o.created-last.get(contact)<60)hold('Possible duplicate')\n else if(!o.reachable)hold('WhatsApp unavailable')\n else {summary();log('Summary sent · v1')}\n last.set(contact,o.created)\n for(const e of events){\n  at=e.minute\n  if(e.phone!==o.phone||e.order!==o.id||seen.has(e.key))continue\n  seen.add(e.key)\n  if(e.type==='stop'){\n   say('STOP',true);blocked.add(contact);log('Messaging stopped')\n   if(!o.confirmed){o.state='Opted out';o.reason=''}\n   continue\n  }\n  if(o.confirmed){\n   if(['delivered','refused'].includes(e.type)&&o.state==='Booked'){\n    o.state=e.type==='refused'?'Refused':'Delivered';log(o.state)\n   }else if(e.type==='notice'&&o.state==='Booked'&&!blocked.has(contact)&&!notified&&o.deliveryMinute===at+1440){notified=true;say(notice);log('Delivery reminder')}\n   else log('No further booking')\n   continue\n  }\n  if(blocked.has(contact)||o.state==='Review')continue\n  if(['2h','6h'].includes(e.type)){\n   if(o.state==='Cancelled')continue\n   if(at>=360)hold('No reply after 6h')\n   else if(at>=120&&!reminded){reminded=true;say(reminder);log('Reminder sent')}\n   continue\n  }\n  if(o.state==='Cancelled'){say(question,true);hold('Reply after cancellation');continue}\n  if(e.type==='edit'){\n   say(change,true)\n   if(e.fixture?.intent!=='edit'||!['S','M','L','XL'].includes(e.fixture.size)){hold('Check variant');continue}\n   const before=o.size\n   o.size=e.fixture.size;o.revision++\n   log('Size '+before+' → '+o.size+' · v'+o.revision);summary();continue\n  }\n  if(e.revision!==o.revision){log('Stale button ignored');continue}\n  if(e.type==='cancel'){\n   o.cancelReason=e.cancelReason||'Unspecified'\n   const reasons={EG:{'Changed mind':'غيرت رأيي',Price:'السعر'},ES:{'Changed mind':'Cambié de opinión',Price:'Precio'}}\n   say(cancel+' · '+(reasons[o.market]?.[o.cancelReason]??o.cancelReason),true)\n   o.state='Cancelled';log('Cancelled · '+o.cancelReason)\n  }else if(e.type==='confirm'){\n   say(yes,true)\n   o.confirmed=true;log('Confirmed · v'+o.revision)\n   if(!o.addressComplete){hold('Incomplete address');continue}\n   say(done)\n   o.bookings.push('SIM-'+o.id);o.state='Booked';log('Mock booking SIM-'+o.id)\n  }else{\n   say(e.type==='later'?later:question,true)\n   hold(e.type==='later'?'Reschedule':'Customer question')\n  }\n }\n o.route=o.reason?'Review':o.bookings.length?'Fulfillment':'Other'\n orders.push({json:o})\n}\nreturn orders"
+      },
+      "notes": "Why Code: Fold ordered events across revisions, contacts and booking state."
+    },
+    {
+      "id": "cod-3",
+      "name": "Route by decision",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 3,
+        "output": "={{ ['Fulfillment','Review','Other'].indexOf($json.route) }}"
+      },
+      "notes": ""
+    },
+    {
+      "id": "cod-4",
+      "name": "Operations report",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1220,
+        0
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      },
+      "notes": ""
+    },
+    {
+      "id": "cod-5",
+      "name": "Mock fulfillment",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        960,
+        -200
+      ],
+      "parameters": {},
+      "notes": ""
+    },
+    {
+      "id": "cod-6",
+      "name": "Agent queue",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {},
+      "notes": ""
+    },
+    {
+      "id": "cod-7",
+      "name": "Pending or closed",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {},
+      "notes": ""
+    }
+  ],
+  "connections": {
+    "Run offline demo": {
+      "main": [
+        [
+          {
+            "node": "50 demo checkouts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "50 demo checkouts": {
+      "main": [
+        [
+          {
+            "node": "Replay customer events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replay customer events": {
+      "main": [
+        [
+          {
+            "node": "Route by decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by decision": {
+      "main": [
+        [
+          {
+            "node": "Mock fulfillment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Agent queue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pending or closed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mock fulfillment": {
+      "main": [
+        [
+          {
+            "node": "Operations report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent queue": {
+      "main": [
+        [
+          {
+            "node": "Operations report",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Pending or closed": {
+      "main": [
+        [
+          {
+            "node": "Operations report",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

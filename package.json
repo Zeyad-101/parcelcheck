@@ -1,0 +1,15 @@
+{
+  "name": "parcelcheck-cod",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multilingual cash-on-delivery workflow demo with n8n, PostgreSQL and local AI",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node build.mjs && node pilot/build.mjs --export-only && node render.mjs && node portfolio/build.mjs",
+    "test": "node test.mjs && node pilot/test.mjs && node pilot/evaluate.mjs && node pilot/guard-test.mjs && node portfolio/verify.mjs",
+    "check": "npm run build && npm test",
+    "replay": "node run.mjs && node render.mjs && node portfolio/build.mjs"
+  }
+}

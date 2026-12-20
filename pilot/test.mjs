@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+const read=name=>readFileSync(new URL(name,import.meta.url),'utf8')
+const workflow=JSON.parse(read('workflow.json'))
+const run=(name,input)=>Function('$input',workflow.nodes.find(n=>n.name===name).parameters.jsCode)({first:()=>({json:input})})[0].json
+const now=1800000000000
+const event=(type,data={})=>({type,...data})
+const apply=(snapshot,events=[],time=now)=>run('Apply order rules',{state:structuredClone(snapshot),now:time,events})
+const phone='12025550142'
+const create=event('order',{id:'1042',phone,market:'EG',size:'L',qty:1,total:650,valid:true,address:true,name:'Mariam',city:'Cairo'})
+const reply=(action,revision=1,extra={})=>event('reply',{id:'1042',phone,action,revision,...extra})
+const first=apply({},[create])
+assert.equal(first.jobs.length,1)
+const confirm=reply('confirm')
+assert.equal(apply(first.state,[{...confirm,phone:'12025550143'}]).jobs.length,0)
+const edited=apply(first.state,[reply('edit',1,{size:'XL'}),confirm])
+assert.equal(edited.state.orders['1042'].revision,2)
+assert.equal(edited.state.orders['1042'].confirmed,false)
+const release=apply(edited.state,[reply('confirm',2),reply('confirm',2)])
+assert.equal(release.jobs.filter(j=>j.kind==='book').length,1)
+assert.equal(apply(first.state,[],now+7200000).jobs.length,1)
+assert.equal(apply(first.state,[],now+21600000).state.orders['1042'].state,'Review')
+assert.equal(apply(first.state,[reply('stop'),confirm],now+21600000).jobs.length,0)
+assert.equal(apply({},[create,reply('cancel'),confirm]).state.orders['1042'].state,'Review')
+assert.equal(apply({},[{...create,address:false},confirm]).state.orders['1042'].confirmed,true)
+assert.equal(apply({},[{...create,address:false},confirm]).jobs.some(j=>j.kind==='book'),false)
+console.log('Order rule checks passed')
+const held=apply({},[{...create,address:false},confirm])
+const operator={type:'agent',id:create.id,revision:1,addressLine:'17 Demo Avenue, Cairo',qty:2,size:'M'}
+const fixed=apply(held.state,[operator,confirm])
+assert.equal(fixed.state.orders['1042'].state,'Pending')
+assert.equal(fixed.state.orders['1042'].revision,2)
+assert.equal(fixed.state.orders['1042'].confirmed,false)
+assert.equal(fixed.state.orders['1042'].total,1300)
+assert.equal(fixed.jobs.length,1)
+assert.equal(fixed.jobs[0].kind,'summary')
+assert.equal(apply(fixed.state,[reply('confirm',2)]).jobs[0].kind,'book')
+for(const bad of [{qty:12},{size:'XXXL'},{addressLine:''},{revision:3}]){
+ assert.equal(apply(held.state,[{...operator,...bad}]).jobs.length,0)
+}
+assert.equal(apply(held.state,[reply('stop'),operator]).jobs.length,0)
+assert.equal(apply(first.state,[confirm,{type:'shipping',id:create.id,ref:'PC-1042',status:'refused'}]).state.orders['1042'].state,'Booking')
+const due=apply(first.state,[confirm,{type:'shipping',id:create.id,ref:'PC-1042',status:'booked',due:now+86400000}])
+assert.ok(due.jobs.some(j=>j.kind==='notice'))
+assert.equal(apply(due.state,[]).jobs.length,0)
+console.log('Agent correction, revision, suppression and notification checks passed')

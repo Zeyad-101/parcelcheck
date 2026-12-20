@@ -1,0 +1,255 @@
+{
+  "id": "ParcelCheckLive1",
+  "name": "ParcelCheck | Connected COD pilot",
+  "active": false,
+  "nodes": [
+    {
+      "id": "pc-0",
+      "name": "Every 30 seconds",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        140
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pc-1",
+      "name": "Process inbox",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        -100
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "parcelcheck-tick",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "57a338bd-db98-4fd7-a4bb-54fdd1ce5501"
+    },
+    {
+      "id": "pc-2",
+      "name": "Interpret replies locally",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://ai:8090/classify",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {texts: $json.events.filter(e => e.type === \"reply\" && e.text && !e.id).map(e => e.text)} }}",
+        "options": {
+          "timeout": 6000
+        }
+      },
+      "notes": "Only free text goes to the isolated multilingual E5 service. No order records or phone fields.",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "pc-3",
+      "name": "Read durable inbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://adapter:8081/load",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "pc-4",
+      "name": "Normalize and classify",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const batch=$input.first().json\nconst events=[]\nconst clean=s=>String(s).normalize('NFKC').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ـ/g,'').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim()\n// Character trigram nearest-neighbor classifier trained on synthetic examples.\nconst training={\n edit:['ايوه بس غير المقاس ل xl','عايز اغير المقاس xl','غير المقاس xl','change size to xl','switch to xl','cambiar talla a xl','cambia a xl'],\n later:['مش هكون موجود بكرة','غير ميعاد التوصيل','reschedule delivery','another day please','mañana no puedo','cambiar fecha'],\n cancel:['الغاء الطلب','cancel please','cancelar pedido'],\n question:['التوصيل بكام','how much is delivery','cuánto cuesta el envío']\n}\nconst grams=s=>new Set([...('  '+s)].map((_,i)=>('  '+s+'  ').slice(i,i+3)))\nconst samples=Object.entries(training).flatMap(([intent,rows])=>rows.map(row=>[intent,grams(clean(row))]))\nfunction classify(text){\n const s=clean(text)\n if(/^(stop|unsubscribe|baja|متبعتليش|ماتبعتليش|ما تبعتليش)( |$)/.test(s))return {action:'stop'}\n const size=s.match(/\\b(xl|l|m|s)\\b/g)||[]\n const query=grams(s.replace(/\\b(xl|l|m|s)\\b/g,'xl'))\n let best=0,action='unknown'\n for(const [intent,set] of samples){\n  const score=2*[...query].filter(x=>set.has(x)).length/(query.size+set.size)\n  if(score>best){best=score;action=intent}\n }\n if(best<0.57||action==='cancel'||(action==='edit'&&(size.length!==1||/مش|لا |don t|not |no |cancel|الغاء|[0-9]/.test(s))))action='unknown'\n return {action,size:size[0]?.toUpperCase(),score:Math.round(best*100)}\n}\nfor(const row of batch.rows){\n const b=row.body\n if(row.source==='agent'){\n  events.push({type:'agent',id:b.id,revision:b.revision,qty:b.qty,size:b.size,addressLine:b.addressLine})\n }else if(row.source==='shopify'){\n  if(!Array.isArray(b.payment_gateway_names)||!b.payment_gateway_names.some(x=>/^(cash on delivery( \\(cod\\))?|cod)$/i.test(x)))continue\n  const a=b.shipping_address||{}, item=b.line_items?.[0]||{}\n  const phone=String(a.phone||b.phone||'').replace(/[^\\d]/g,'')\n  const market=a.country_code\n  const price={EG:650,IN:1499,ES:39}[market]\n  const valid=b.line_items?.length===1&&item.sku==='HOOD-BLK'&&['S','M','L','XL'].includes(item.variant_title)&&\n    Number.isInteger(item.quantity)&&item.quantity>0&&item.quantity<=3&&Number(b.total_price)===price*item.quantity&&\n    b.currency===({EG:'EGP',IN:'INR',ES:'EUR'})[market]&&/^120255501\\d\\d$/.test(phone)&&!b.cancelled_at\n  if(/^\\d{1,15}$/.test(String(b.id)))events.push({type:'order',id:String(b.id),phone,market,valid,address:Boolean(a.city?.trim?.()&&a.address1?.trim?.()?.length>=6),city:a.city,name:a.first_name,size:item.variant_title,qty:item.quantity,total:Number(b.total_price)})\n }else if(row.source==='meta'){\n  for(const entry of b.entry||[])for(const c of entry.changes||[]){\n   if(c.value?.metadata?.phone_number_id!=='900001')continue\n   for(const m of c.value.messages||[]){\n    const token=m.interactive?.button_reply?.id||m.button?.payload||''\n    const match=/^(confirm|cancel|edit):(\\d{1,15}):(\\d+)$/.exec(token)\n    const text=String(m.text?.body||'').slice(0,300)\n    events.push({type:'reply',phone:m.from,messageId:m.id,text,...(match?{action:match[1],id:match[2],revision:Number(match[3])}:classify(text))})\n   }\n  }\n }else if(row.source==='courier'||row.source==='receipt')events.push({type:'shipping',id:String(b.order),ref:b.ref,status:b.status,due:b.due})\n}\nreturn [{json:{...batch,rows:undefined,events}}]"
+      },
+      "notes": "Why Code: Parse nested provider envelopes and classify multilingual replies."
+    },
+    {
+      "id": "pc-5",
+      "name": "Validate intent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const batch=$('Normalize and classify').first().json\nconst predictions=$input.first().json.predictions||[]\nlet index=0\nfor(const e of batch.events){\n if(e.type!=='reply'||!e.text||e.id)continue\n const p=predictions[index++]\n if(e.action==='stop')continue\n if(!p||!Number.isFinite(p.similarity)||!Number.isFinite(p.margin)){\n  e.action='unknown'\n  continue\n }\n e.ai=p\n const s=e.text.normalize('NFKC').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ـ/g,'')\n const sizes=s.match(/\\b(xl|l|m|s)\\b/g)||[]\n const unsafe=/مش|لا |بلاش|متغير|ما تغير|الغ|عنوان|كمية|ولا |سعر|ميعاد|[?؟]|\\p{N}|\\b(no|not|never|dont|don['’]t|cancel|cancelar|address|dirección|or|and|but|quantity|price|sin|ni|pero)\\b/iu.test(s)\n const explicit=/مقاس|مقاسي|حجم|\\b(size|switch|talla|cambia)\\b/iu.test(s)\n if(p.intent==='edit'&&!unsafe&&explicit&&sizes.length===1&&p.similarity>=0.86&&p.margin>=0.012){\n  e.action='edit'\n  e.size=sizes[0].toUpperCase()\n }else if(p.similarity>=0.86&&p.margin>=0.008){\n  e.action=({later:'later',address:'address',question:'question',cancel:'cancelRequest'})[p.intent]||'unknown'\n }else e.action='unknown'\n}\nreturn [{json:batch}]"
+      },
+      "notes": "Why Code: Apply conservative thresholds and reject unsafe text edits."
+    },
+    {
+      "id": "pc-6",
+      "name": "Apply order rules",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const {state,version,ids,events,now}=$input.first().json\nconst {orders={},blocked={},seen={}}=state\nconst jobs=[],hour=3600000\nfunction log(o,label){o.history.push({at:now,label})}\nfunction hold(o,reason){o.state='Review';o.reason=reason;log(o,reason)}\nfunction queue(o,kind){\n const key=[kind,o.id,o.revision].join(':')\n if(kind!=='book'&&blocked[o.phone])return\n const lang=o.market==='EG'?0:o.market==='ES'?2:1\n const words={\n  summary:['أكد طلبك','Confirm your order','Confirma tu pedido'],\n  reminder:['مستنيين تأكيدك','Please confirm','Confirma por favor'],\n  notice:['طلبك هيوصل بكرة','Delivery tomorrow','Entrega mañana'],\n  book:['حجز شحنة','Book shipment','Reservar envío']\n }\n const currency={EG:'EGP',ES:'EUR',IN:'INR'}[o.market]\n const text=words[kind][lang]+' #'+o.id+' · '+o.size+' × '+o.qty+' · '+o.total+' '+currency+(o.addressLine?' · '+o.addressLine:'')\n const buttons=['summary','reminder'].includes(kind)?['confirm','edit','cancel'].map(a=>a+':'+o.id+':'+o.revision):[]\n jobs.push({key,kind,id:o.id,phone:o.phone,revision:o.revision,text,buttons,size:o.size,qty:o.qty,total:o.total,currency})\n log(o,'Queued '+kind+' v'+o.revision)\n}\nfor(const e of events){\n if(e.type==='order'){\n  if(orders[e.id])continue\n  const duplicate=Object.values(orders).some(o=>o.phone===e.phone&&now-o.created<hour)\n  const o=orders[e.id]={...e,revision:1,created:now,waiting:now,history:[],state:'Pending',confirmed:false}\n  log(o,'Checkout received')\n  if(blocked[o.phone])o.state='Opted out'\n  else if(!o.valid)hold(o,'Check catalog, quote or phone')\n  else if(duplicate)hold(o,'Possible duplicate')\n  else queue(o,'summary')\n  continue\n }\n if(e.type==='agent'){\n  const o=orders[e.id]\n  if(!o||o.state!=='Review'||!o.valid||blocked[o.phone]||o.revision!==e.revision)continue\n  const line=String(e.addressLine||'').trim()\n  if(!['S','M','L','XL'].includes(e.size)||![1,2,3].includes(e.qty)||line.length<6||line.length>120)continue\n  o.everConfirmed=Boolean(o.everConfirmed||o.confirmed)\n  o.address=true;o.addressLine=line;o.size=e.size;o.qty=e.qty\n  o.total=({EG:650,ES:39,IN:1499})[o.market]*e.qty\n  o.reason='';o.state='Pending';o.revision++;o.confirmed=false;o.reminded=false;o.waiting=now\n  log(o,'Agent updated address and quote · customer confirmation required')\n  queue(o,'summary')\n  continue\n }\n if(e.type==='shipping'){\n  const o=orders[e.id]\n  if(!o||e.ref!=='PC-'+o.id)continue\n  if(o.state==='Booking'&&e.status==='booked'){\n   o.state='Booked';o.ref=e.ref;o.due=e.due;log(o,'Booked '+o.ref)\n  }else if(o.state==='Booked'&&['delivered','refused'].includes(e.status)){\n   o.state=e.status==='delivered'?'Delivered':'Refused';log(o,o.state)\n  }\n  continue\n }\n if(e.type!=='reply'||!/^120255501\\d\\d$/.test(e.phone))continue\n if(e.messageId){\n  const key='msg:'+e.messageId\n  if(seen[key])continue\n  seen[key]=true\n }\n const matches=Object.values(orders).filter(o=>o.phone===e.phone)\n if(e.action==='stop'){\n  blocked[e.phone]=true\n  for(const o of matches){\n   if(['Pending','Review'].includes(o.state))o.state='Opted out'\n   log(o,'Messaging disabled')\n  }\n  continue\n }\n if(blocked[e.phone])continue\n const pending=matches.filter(o=>o.state==='Pending'||o.state==='Review')\n const o=e.id?orders[e.id]:pending.length===1?pending[0]:matches.length===1?matches[0]:null\n if(!o){if(!e.id)for(const item of pending)hold(item,'Ambiguous order');continue}\n if(o.phone!==e.phone)continue\n if(o.state==='Cancelled'){hold(o,'Reply after cancellation');continue}\n if(o.state!=='Pending')continue\n if(e.revision!==undefined&&e.revision!==o.revision){log(o,'Stale button ignored');continue}\n if(e.ai)log(o,'E5 · '+e.ai.intent+' · similarity '+e.ai.similarity)\n if(e.text)log(o,'Reply · '+e.text+' ('+e.action+')')\n if(e.action==='edit'&&['S','M','L','XL'].includes(e.size)){\n  o.size=e.size;o.revision++;o.waiting=now;o.reminded=false\n  queue(o,'summary')\n }else if(e.action==='edit'&&!e.text)hold(o,'Edit requested')\n else if(e.action==='cancel'&&e.id){\n  o.state='Cancelled';o.cancelReason='Customer button';log(o,'Cancelled')\n }else if(e.action==='confirm'&&e.revision===o.revision&&e.id){\n  o.everConfirmed=true;o.confirmed=true;log(o,'Confirmed v'+o.revision)\n  if(!o.address)hold(o,'Incomplete address')\n  else {o.state='Booking';queue(o,'book')}\n }else hold(o,({later:'Reschedule',address:'Address change',question:'Customer question',cancelRequest:'Cancellation request'})[e.action]||'Needs clarification')\n}\nfor(const o of Object.values(orders)){\n if(o.state==='Pending'){\n  if(now-o.waiting>=6*hour)hold(o,'No reply after 6h')\n  else if(now-o.waiting>=2*hour&&!o.reminded){o.reminded=true;queue(o,'reminder')}\n }\n if(o.state==='Booked'&&o.due>now&&!o.notified&&!blocked[o.phone]){\n  const zone={EG:'Africa/Cairo',ES:'Europe/Madrid',IN:'Asia/Kolkata'}[o.market]\n  const day=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:zone})\n  const tomorrow=new Date(day(now)+'T12:00:00Z')\n  tomorrow.setUTCDate(tomorrow.getUTCDate()+1)\n  if(day(o.due)===tomorrow.toISOString().slice(0,10)){queue(o,'notice');o.notified=true}\n }\n}\nconst eligible=jobs.filter(j=>{\n const o=orders[j.id]\n if(j.kind==='book')return o.state==='Booking'\n return !blocked[j.phone]&&o.revision===j.revision&&o.state===(j.kind==='notice'?'Booked':'Pending')\n})\nreturn [{json:{state:{orders,blocked,seen},version,ids,jobs:eligible}}]"
+      },
+      "notes": "Why Code: Reduce chronological events across orders, contact preferences and revisions."
+    },
+    {
+      "id": "pc-7",
+      "name": "Commit decisions and jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://adapter:8081/commit",
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}"
+      }
+    },
+    {
+      "id": "pc-8",
+      "name": "Deliver pending jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://adapter:8081/drain",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every 30 seconds": {
+      "main": [
+        [
+          {
+            "node": "Read durable inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process inbox": {
+      "main": [
+        [
+          {
+            "node": "Read durable inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read durable inbox": {
+      "main": [
+        [
+          {
+            "node": "Normalize and classify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize and classify": {
+      "main": [
+        [
+          {
+            "node": "Interpret replies locally",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interpret replies locally": {
+      "main": [
+        [
+          {
+            "node": "Validate intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate intent": {
+      "main": [
+        [
+          {
+            "node": "Apply order rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply order rules": {
+      "main": [
+        [
+          {
+            "node": "Commit decisions and jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit decisions and jobs": {
+      "main": [
+        [
+          {
+            "node": "Deliver pending jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

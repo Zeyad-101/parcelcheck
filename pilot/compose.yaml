@@ -1,0 +1,79 @@
+name: parcelcheck-pilot
+services:
+  ai:
+    image: parcelcheck-ai:1
+    build: ./ai
+    restart: unless-stopped
+    read_only: true
+    environment:
+      TOKENIZERS_PARALLELISM: "false"
+    volumes:
+      - ./ai/infer.py:/app/infer.py:ro
+      - ./model:/model:ro
+  local:
+    restart: unless-stopped
+    image: ${COD_IMAGE:-n8nio/n8n@sha256:9a233a6b05e1265c17b6969e4e8514529981cb2b9711c8b8e3d5be2b6b44eb03}
+    networks: [default, desktop]
+    entrypoint: ["node","/relay.cjs"]
+    volumes:
+      - ./relay.cjs:/relay.cjs:ro
+    ports:
+      - "127.0.0.1:5686:5678"
+      - "127.0.0.1:5687:8080"
+  db:
+    restart: unless-stopped
+    image: postgres:16.10-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run setup}
+    volumes:
+      - records:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+  adapter:
+    restart: unless-stopped
+    image: ${COD_IMAGE:-n8nio/n8n@sha256:9a233a6b05e1265c17b6969e4e8514529981cb2b9711c8b8e3d5be2b6b44eb03}
+    entrypoint: ["node","/pilot/adapter.cjs"]
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./adapter.cjs:/pilot/adapter.cjs:ro
+      - ./schema.sql:/pilot/schema.sql:ro
+      - ./desk.html:/pilot/desk.html:ro
+  n8n:
+    restart: unless-stopped
+    image: ${COD_IMAGE:-n8nio/n8n@sha256:9a233a6b05e1265c17b6969e4e8514529981cb2b9711c8b8e3d5be2b6b44eb03}
+    depends_on:
+      - adapter
+      - ai
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_KEY:?run setup}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      EXECUTIONS_DATA_SAVE_ON_ERROR: none
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: Africa/Cairo
+    volumes:
+      - editor:/home/node/.n8n
+      - ./workflow.json:/pilot/workflow.json:ro
+    entrypoint: ["sh","-ec"]
+    command:
+      - |
+        if [ ! -f /home/node/.n8n/installed-pilot ]; then
+          n8n import:workflow --input=/pilot/workflow.json
+          n8n publish:workflow --id=ParcelCheckLive1
+          touch /home/node/.n8n/installed-pilot
+        fi
+        exec n8n start
+volumes:
+  records:
+  editor:
+networks:
+  desktop: {}
+  default:
+    internal: true

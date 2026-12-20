@@ -1,0 +1,2898 @@
+[
+  {
+    "id": 1042,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1042",
+    "store": "EG-fashion",
+    "deliveryMinute": 2880,
+    "created": 0,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "XL",
+    "revision": 2,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1042"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "ايوه بس غير المقاس لـ XL",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "هودي أسود × 1 · XL\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 3,
+        "text": "أكد الأوردر",
+        "incoming": true
+      },
+      {
+        "at": 3,
+        "text": "تم التأكيد",
+        "incoming": false
+      },
+      {
+        "at": 1440,
+        "text": "أوردر حضرتك هيوصل بكرة",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Size L → XL · v2"
+      },
+      {
+        "at": 2,
+        "label": "Stale button ignored"
+      },
+      {
+        "at": 3,
+        "label": "Confirmed · v2"
+      },
+      {
+        "at": 3,
+        "label": "Mock booking SIM-1042"
+      },
+      {
+        "at": 4,
+        "label": "No further booking"
+      },
+      {
+        "at": 1440,
+        "label": "Delivery reminder"
+      },
+      {
+        "at": 1440,
+        "label": "No further booking"
+      }
+    ],
+    "state": "Booked",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1043,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1043",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 1,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 120,
+        "text": "Please confirm your order",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 120,
+        "label": "Reminder sent"
+      },
+      {
+        "at": 360,
+        "label": "No reply after 6h"
+      }
+    ],
+    "state": "Review",
+    "reason": "No reply after 6h",
+    "route": "Review"
+  },
+  {
+    "id": 1044,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1044",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 2,
+    "reachable": true,
+    "addressComplete": false,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirmar",
+        "incoming": true
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Incomplete address"
+      }
+    ],
+    "state": "Review",
+    "reason": "Incomplete address",
+    "route": "Review"
+  },
+  {
+    "id": 1045,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1045",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 3,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "STOP",
+        "incoming": true
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Messaging stopped"
+      }
+    ],
+    "state": "Opted out",
+    "reason": "",
+    "route": "Other"
+  },
+  {
+    "id": 1046,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1046",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 4,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Cancel · Changed mind",
+        "incoming": true
+      },
+      {
+        "at": 2,
+        "text": "What is the delivery fee?",
+        "incoming": true
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Cancelled · Changed mind"
+      },
+      {
+        "at": 2,
+        "label": "Reply after cancellation"
+      }
+    ],
+    "state": "Review",
+    "reason": "Reply after cancellation",
+    "cancelReason": "Changed mind",
+    "route": "Review"
+  },
+  {
+    "id": 1047,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1044",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 5,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Possible duplicate"
+      }
+    ],
+    "state": "Review",
+    "reason": "Possible duplicate",
+    "route": "Review"
+  },
+  {
+    "id": 1048,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1048",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 6,
+    "reachable": false,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "WhatsApp unavailable"
+      }
+    ],
+    "state": "Review",
+    "reason": "WhatsApp unavailable",
+    "route": "Review"
+  },
+  {
+    "id": 1049,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1049",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 7,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Can we change the date?",
+        "incoming": true
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Reschedule"
+      }
+    ],
+    "state": "Review",
+    "reason": "Reschedule",
+    "route": "Review"
+  },
+  {
+    "id": 1050,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1045",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 90,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Contact suppressed"
+      }
+    ],
+    "state": "Opted out",
+    "reason": "",
+    "route": "Other"
+  },
+  {
+    "id": 1051,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1051",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 9,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "التوصيل بكام؟",
+        "incoming": true
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Customer question"
+      }
+    ],
+    "state": "Review",
+    "reason": "Customer question",
+    "route": "Review"
+  },
+  {
+    "id": 1052,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1052",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 10,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 360,
+        "label": "No reply after 6h"
+      }
+    ],
+    "state": "Review",
+    "reason": "No reply after 6h",
+    "route": "Review"
+  },
+  {
+    "id": 1053,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1053",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 11,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "XL",
+    "revision": 2,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Sí, pero cambia a XL",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Sudadera negra × 1 · XL\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Size L → XL · v2"
+      }
+    ],
+    "state": "Pending",
+    "reason": "",
+    "route": "Other"
+  },
+  {
+    "id": 1054,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1054",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 12,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "إلغاء · غيرت رأيي",
+        "incoming": true
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Cancelled · Changed mind"
+      }
+    ],
+    "state": "Cancelled",
+    "reason": "",
+    "cancelReason": "Changed mind",
+    "route": "Other"
+  },
+  {
+    "id": 1055,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1055",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 13,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Cancel · Price",
+        "incoming": true
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Cancelled · Price"
+      }
+    ],
+    "state": "Cancelled",
+    "reason": "",
+    "cancelReason": "Price",
+    "route": "Other"
+  },
+  {
+    "id": 1056,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1056",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 14,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1056"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirmar",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmado",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1056"
+      },
+      {
+        "at": 2880,
+        "label": "Refused"
+      }
+    ],
+    "state": "Refused",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1057,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1057",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 15,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1057"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "أكد الأوردر",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "تم التأكيد",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1057"
+      },
+      {
+        "at": 2880,
+        "label": "Refused"
+      }
+    ],
+    "state": "Refused",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1058,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1058",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 16,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1058"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirm",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmed",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1058"
+      },
+      {
+        "at": 1440,
+        "label": "No further booking"
+      }
+    ],
+    "state": "Booked",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1059,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1059",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 17,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 120,
+        "text": "¿Confirmas tu pedido?",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 120,
+        "label": "Reminder sent"
+      }
+    ],
+    "state": "Pending",
+    "reason": "",
+    "route": "Other"
+  },
+  {
+    "id": 1060,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1060",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 18,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": false,
+    "bookings": [],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "إلغاء · غيرت رأيي",
+        "incoming": true
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Cancelled · Changed mind"
+      }
+    ],
+    "state": "Cancelled",
+    "reason": "",
+    "cancelReason": "Changed mind",
+    "route": "Other"
+  },
+  {
+    "id": 1061,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1061",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 19,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "XL",
+    "revision": 2,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1061"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Yes but switch to XL",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Black hoodie × 1 · XL\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 2,
+        "text": "Confirm",
+        "incoming": true
+      },
+      {
+        "at": 2,
+        "text": "Confirmed",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Size L → XL · v2"
+      },
+      {
+        "at": 2,
+        "label": "Confirmed · v2"
+      },
+      {
+        "at": 2,
+        "label": "Mock booking SIM-1061"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1062,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1062",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 20,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1062"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirmar",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmado",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1062"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1063,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1063",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 21,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1063"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "أكد الأوردر",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "تم التأكيد",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1063"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1064,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1064",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 22,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1064"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirm",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmed",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1064"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1065,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1065",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 23,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1065"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirmar",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmado",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1065"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1066,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1066",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 24,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1066"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "أكد الأوردر",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "تم التأكيد",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1066"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1067,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1067",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 25,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1067"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirm",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmed",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1067"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1068,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1068",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 26,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1068"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirmar",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmado",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1068"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1069,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1069",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 27,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1069"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "أكد الأوردر",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "تم التأكيد",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1069"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1070,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1070",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 28,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1070"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirm",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmed",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1070"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1071,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1071",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 29,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1071"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirmar",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmado",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1071"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1072,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1072",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 30,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1072"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "أكد الأوردر",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "تم التأكيد",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1072"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1073,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1073",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 31,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1073"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirm",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmed",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1073"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1074,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1074",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 32,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1074"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirmar",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmado",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1074"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1075,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1075",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 33,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1075"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "أكد الأوردر",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "تم التأكيد",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1075"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1076,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1076",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 34,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1076"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirm",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmed",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1076"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1077,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1077",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 35,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1077"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirmar",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmado",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1077"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1078,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1078",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 36,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1078"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "أكد الأوردر",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "تم التأكيد",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1078"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1079,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1079",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 37,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1079"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirm",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmed",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1079"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1080,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1080",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 38,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1080"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirmar",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmado",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1080"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1081,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1081",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 39,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1081"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "أكد الأوردر",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "تم التأكيد",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1081"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1082,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1082",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 40,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1082"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirm",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmed",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1082"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1083,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1083",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 41,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1083"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirmar",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmado",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1083"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1084,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1084",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 42,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1084"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "أكد الأوردر",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "تم التأكيد",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1084"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1085,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1085",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 43,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1085"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirm",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmed",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1085"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1086,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1086",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 44,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1086"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirmar",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmado",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1086"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1087,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1087",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 45,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1087"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "أكد الأوردر",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "تم التأكيد",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1087"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1088,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1088",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 46,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1088"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirm",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmed",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1088"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1089,
+    "market": "ES",
+    "currency": "EUR",
+    "total": 39,
+    "name": "Lucía",
+    "city": "Madrid",
+    "phone": "demo-1089",
+    "store": "ES-fashion",
+    "deliveryMinute": null,
+    "created": 47,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1089"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Sudadera negra × 1 · L\n39 EUR\nConfirmar   /   Editar   /   Cancelar",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirmar",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmado",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1089"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1090,
+    "market": "EG",
+    "currency": "EGP",
+    "total": 650,
+    "name": "Mariam",
+    "city": "Cairo",
+    "phone": "demo-1090",
+    "store": "EG-fashion",
+    "deliveryMinute": null,
+    "created": 48,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1090"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "هودي أسود × 1 · L\n650 EGP\nأكد الأوردر   /   تعديل   /   إلغاء",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "أكد الأوردر",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "تم التأكيد",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1090"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  },
+  {
+    "id": 1091,
+    "market": "IN",
+    "currency": "INR",
+    "total": 1499,
+    "name": "Aarav",
+    "city": "Mumbai",
+    "phone": "demo-1091",
+    "store": "IN-fashion",
+    "deliveryMinute": null,
+    "created": 49,
+    "reachable": true,
+    "addressComplete": true,
+    "size": "L",
+    "revision": 1,
+    "confirmed": true,
+    "bookings": [
+      "SIM-1091"
+    ],
+    "messages": [
+      {
+        "at": 0,
+        "text": "Black hoodie × 1 · L\n1499 INR\nConfirm   /   Edit   /   Cancel",
+        "incoming": false
+      },
+      {
+        "at": 1,
+        "text": "Confirm",
+        "incoming": true
+      },
+      {
+        "at": 1,
+        "text": "Confirmed",
+        "incoming": false
+      }
+    ],
+    "history": [
+      {
+        "at": 0,
+        "label": "Checkout received"
+      },
+      {
+        "at": 0,
+        "label": "Summary sent · v1"
+      },
+      {
+        "at": 1,
+        "label": "Confirmed · v1"
+      },
+      {
+        "at": 1,
+        "label": "Mock booking SIM-1091"
+      },
+      {
+        "at": 2880,
+        "label": "Delivered"
+      }
+    ],
+    "state": "Delivered",
+    "reason": "",
+    "route": "Fulfillment"
+  }
+]
