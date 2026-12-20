@@ -6,11 +6,19 @@ const rules=workflow.nodes.find(node=>node.name==='Apply order rules').parameter
 if(rules.trim()!==read('pilot/rules.js').trim())throw Error('Rebuild pilot/workflow.json first')
 const page=read('portfolio/template.html').replace('/* ORDER_RULES */',()=>rules)
 writeFileSync(file('demo.html'),page)
-mkdirSync(file('dist'),{recursive:true})
-writeFileSync(file('dist/index.html'),page.replace('pilot/ParcelCheck.webm','ParcelCheck.webm').replace('href="index.html"','href="report.html"'))
-copyFileSync(file('pilot/ParcelCheck.webm'),file('dist/ParcelCheck.webm'))
-writeFileSync(file('dist/report.html'),read('index.html').replace('href="demo.html"','href="index.html"'))
+mkdirSync(file('dist/demo'),{recursive:true})
 mkdirSync(file('dist/portfolio'),{recursive:true})
-for(const asset of ['index.html','size-change.png','address-hold.png','review-queue.png','cover.png']){
+copyFileSync(file('portfolio/entry/index.html'),file('dist/index.html'))
+copyFileSync(file('pilot/ParcelCheck.webm'),file('dist/ParcelCheck.webm'))
+const demo=page
+  .replace('pilot/ParcelCheck.webm','../ParcelCheck.webm')
+  .replace('href="index.html"','href="../report.html"')
+  .replace('<div class="brand">','<a class="brand" href="../" aria-label="ParcelCheck portfolio">')
+  .replace('ParcelCheck</div>', 'ParcelCheck</a>')
+  .replace('<footer>', '<footer><a href="../" style="color:#164eaa;flex:none">Back to portfolio</a>')
+writeFileSync(file('dist/demo/index.html'),demo)
+writeFileSync(file('dist/report.html'),read('index.html').replace('href="demo.html"','href="demo/"'))
+copyFileSync(file('portfolio/redirect.html'),file('dist/portfolio/index.html'))
+for(const asset of ['size-change.png','address-hold.png','review-queue.png','cover.png']){
   copyFileSync(file('portfolio/entry/'+asset),file('dist/portfolio/'+asset))
 }

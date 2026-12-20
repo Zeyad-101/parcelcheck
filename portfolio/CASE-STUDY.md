@@ -2,7 +2,7 @@
 
 **E-commerce operations · Cash on delivery · Egypt, India and Spain**
 
-[Try ParcelCheck](https://zeyad-101.github.io/parcelcheck/) · [Watch the walkthrough](https://zeyad-101.github.io/parcelcheck/ParcelCheck.webm)
+[View the portfolio](https://zeyad-101.github.io/parcelcheck/) · [Try ParcelCheck](https://zeyad-101.github.io/parcelcheck/demo/) · [Watch the walkthrough](https://zeyad-101.github.io/parcelcheck/ParcelCheck.webm)
 
 ## The problem
 

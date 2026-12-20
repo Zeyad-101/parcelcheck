@@ -23,25 +23,28 @@ for(const [root,exportFile] of [['','workflow.json'],['pilot/','pilot/workflow.j
 const demo=read('demo.html')
 assert.ok(demo.includes(read('pilot/rules.js').trim()))
 assert.ok(!demo.includes('/* ORDER_RULES */'))
-for(const page of ['demo.html','index.html','dist/index.html','dist/report.html']){
+for(const page of ['demo.html','index.html','dist/demo/index.html','dist/report.html']){
   const html=read(page)
   assert.doesNotMatch(html,/\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(/)
   for(const [,path] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
     assert.ok(!path.includes('://')&&existsSync(resolve(dirname(page),path)),path)
   }
 }
-assert.deepEqual(readdirSync('dist').sort(),['ParcelCheck.webm','index.html','portfolio','report.html'])
+assert.deepEqual(readdirSync('dist').sort(),['ParcelCheck.webm','demo','index.html','portfolio','report.html'])
 assert.ok(readFileSync('dist/ParcelCheck.webm').equals(readFileSync('pilot/ParcelCheck.webm')))
-assert.equal(read('dist/report.html'),read('index.html').replace('href="demo.html"','href="index.html"'))
+assert.equal(read('dist/report.html'),read('index.html').replace('href="demo.html"','href="demo/"'))
+assert.deepEqual(readdirSync('dist/demo'),['index.html'])
+assert.equal(read('dist/index.html'),read('portfolio/entry/index.html'))
+assert.equal(read('dist/portfolio/index.html'),read('portfolio/redirect.html'))
 const entry='dist/portfolio'
 const assets=['address-hold.png','cover.png','index.html','review-queue.png','size-change.png']
 assert.deepEqual(readdirSync(entry).sort(),assets)
-for(const path of assets)assert.ok(readFileSync(entry+'/'+path).equals(readFileSync('portfolio/entry/'+path)))
-const html=read(entry+'/index.html')
+for(const path of assets.filter(x=>x!=='index.html'))assert.ok(readFileSync(entry+'/'+path).equals(readFileSync('portfolio/entry/'+path)))
+const html=read('dist/index.html')
 assert.ok(!html.includes('%%'))
 assert.ok(html.includes('https://zeyad-101.github.io/parcelcheck/portfolio/cover.png'))
 for(const [,path] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
-  if(path!=='https://zeyad-101.github.io/parcelcheck/portfolio/')assert.ok(existsSync(resolve(entry,path)),path)
+  if(path!=='https://zeyad-101.github.io/parcelcheck/')assert.ok(existsSync(resolve('dist',path)),path)
 }
 for(const doc of ['README.md','pilot/README.md','portfolio/CASE-STUDY.md']){
   for(const [,path] of read(doc).matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)){

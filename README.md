@@ -4,13 +4,13 @@
 
 A shopper replies, “Yes, but change the size to XL.” Which order did they approve? ParcelCheck updates the quote, rejects the old confirmation button and waits for the shopper to approve the new size.
 
-[**View the portfolio**](https://zeyad-101.github.io/parcelcheck/portfolio/) · [Try the interactive demo](https://zeyad-101.github.io/parcelcheck/) · [Video walkthrough](https://zeyad-101.github.io/parcelcheck/ParcelCheck.webm) · [Case study](portfolio/CASE-STUDY.md) · [Local setup](pilot/README.md) · [n8n workflow](pilot/workflow.json)
+[**View the portfolio**](https://zeyad-101.github.io/parcelcheck/) · [Try the interactive demo](https://zeyad-101.github.io/parcelcheck/demo/) · [Video walkthrough](https://zeyad-101.github.io/parcelcheck/ParcelCheck.webm) · [Case study](portfolio/CASE-STUDY.md) · [Local setup](pilot/README.md) · [n8n workflow](pilot/workflow.json)
 
 ![ParcelCheck interactive order simulator showing a size change in Cairo](portfolio/preview.png)
 
 ## Try it without accounts
 
-[Open the demo](https://zeyad-101.github.io/parcelcheck/) or download the repository ZIP, extract it, and open **demo.html** in a browser. No installation, API keys or WhatsApp connection required. GitHub's file viewer displays the HTML source.
+[Open the demo](https://zeyad-101.github.io/parcelcheck/demo/) or download the repository ZIP, extract it, and open **demo.html** in a browser. No installation, API keys or WhatsApp connection required. GitHub's file viewer displays the HTML source.
 
 | Scenario | What to try | Expected result |
 | --- | --- | --- |
