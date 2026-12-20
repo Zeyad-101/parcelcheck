@@ -37,12 +37,20 @@ assert.deepEqual(readdirSync('dist/demo'),['index.html'])
 assert.equal(read('dist/index.html'),read('portfolio/entry/index.html'))
 assert.equal(read('dist/portfolio/index.html'),read('portfolio/redirect.html'))
 const entry='dist/portfolio'
-const assets=['address-hold.png','cover.png','index.html','review-queue.png','size-change.png']
+const assets=['address-hold.png','cover.png','index.html','parcelcheck.png','review-queue.png','size-change.png']
 assert.deepEqual(readdirSync(entry).sort(),assets)
 for(const path of assets.filter(x=>x!=='index.html'))assert.ok(readFileSync(entry+'/'+path).equals(readFileSync('portfolio/entry/'+path)))
 const html=read('dist/index.html')
 assert.ok(!html.includes('%%'))
-assert.ok(html.includes('https://zeyad-101.github.io/parcelcheck/portfolio/cover.png'))
+const preview=readFileSync('dist/portfolio/parcelcheck.png')
+assert.ok(preview.length<600000)
+assert.deepEqual([preview.readUInt32BE(16),preview.readUInt32BE(20)],[1200,627])
+for(const [key,value] of Object.entries({
+  image:'https://zeyad-101.github.io/parcelcheck/portfolio/parcelcheck.png',
+  'image:width':1200,'image:height':627,'image:type':'image/png'
+})){
+  assert.ok(html.slice(0,4096).includes(`property="og:${key}" content="${value}"`),key)
+}
 for(const [,path] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
   if(path!=='https://zeyad-101.github.io/parcelcheck/')assert.ok(existsSync(resolve('dist',path)),path)
 }

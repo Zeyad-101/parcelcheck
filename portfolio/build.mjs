@@ -19,6 +19,6 @@ const demo=page
 writeFileSync(file('dist/demo/index.html'),demo)
 writeFileSync(file('dist/report.html'),read('index.html').replace('href="demo.html"','href="demo/"'))
 copyFileSync(file('portfolio/redirect.html'),file('dist/portfolio/index.html'))
-for(const asset of ['size-change.png','address-hold.png','review-queue.png','cover.png']){
+for(const asset of ['size-change.png','address-hold.png','review-queue.png','cover.png','parcelcheck.png']){
   copyFileSync(file('portfolio/entry/'+asset),file('dist/portfolio/'+asset))
 }
