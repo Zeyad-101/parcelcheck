@@ -1,10 +1,8 @@
 # ParcelCheck | When a “yes” changes the order
 
-**Independent AI automation portfolio project**
+**E-commerce operations · Cash on delivery · Egypt, India and Spain**
 
-**Tools** · n8n, PostgreSQL, Docker, JavaScript, Python, ONNX Runtime and multilingual E5
-
-[Watch the walkthrough](../pilot/ParcelCheck.webm) · [Open the browser demo after downloading](../demo.html)
+[Try ParcelCheck](https://zeyad-101.github.io/parcelcheck/) · [Watch the walkthrough](https://zeyad-101.github.io/parcelcheck/ParcelCheck.webm)
 
 ## The problem
 
@@ -14,7 +12,7 @@ I built ParcelCheck to keep customer confirmation, dispatch readiness and delive
 
 ## Three decisions that shaped the build
 
-**Keep the model away from shipment authorization.** I used a local embedding model to compare replies with labeled examples. A high similarity score can still be wrong. In testing, the Spanish phrase “no cambiar talla a XL” resembled a size-change request. I added a negation check and a regression test that forces a high model score. The agent sees the exception, and the size stays unchanged.
+**Check the customer’s wording.** A customer might write “no cambiar talla a XL” to keep the original size. The phrase mentions XL, but changing the order would contradict the request. I added a check that routes this example to an agent without modifying the order.
 
 **Tie approval to a specific quote.** Each edit creates a new revision. When a shopper presses a button from an earlier summary, the workflow records the stale response and leaves the current quote pending. An operator can resolve an address hold, but the customer still has to approve the revised order.
 
@@ -28,7 +26,7 @@ I built ParcelCheck to keep customer confirmation, dispatch readiness and delive
 | Incomplete address after confirmation | A review task and zero bookings until correction and fresh approval |
 | Agent changes quantity from one to two | A revised total of 1,300 EGP and a new approval request |
 | Two hours and six hours without a reply | One reminder, then a call task |
-| Missing model response | Text goes to review |
+| Unclear customer request | Text goes to review |
 | Customer opts out | Further simulated messages are suppressed |
 
 The separate 50-order replay produced 36 confirmed orders and 35 mock bookings. One confirmed order had an incomplete address. That difference is the point of tracking both figures. The dataset was constructed to exercise branches and does not measure business impact.
@@ -36,7 +34,3 @@ The separate 50-order replay produced 36 confirmed orders and 35 mock bookings. 
 ## What a real pilot would measure
 
 I would compare matched order cohorts after delivery outcomes settle. I would track operator minutes per order, corrections before dispatch, refused deliveries, shipping costs and messaging fees. Before accepting customer traffic, the service would need live provider validation, authenticated operator access, retention controls, monitoring and representative language evaluation.
-
-## Short portfolio description
-
-I built a multilingual cash-on-delivery workflow in n8n that handles order edits, requests fresh approval and routes exceptions to an agent. A local AI model interprets customer replies, while PostgreSQL tracks decisions and retries. The interactive demo shows how the system handles stale confirmations, missing addresses and duplicate booking attempts using simulated storefront, messaging and courier events.

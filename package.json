@@ -2,7 +2,7 @@
   "name": "parcelcheck-cod",
   "version": "1.0.0",
   "private": true,
-  "description": "Multilingual cash-on-delivery workflow demo with n8n, PostgreSQL and local AI",
+  "description": "Cash-on-delivery order confirmation, customer edits and dispatch review",
   "engines": {
     "node": ">=24"
   },

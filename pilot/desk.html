@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ParcelCheck · Live order desk</title>
+<title>ParcelCheck · Order desk</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#112443;font:15px/1.45 "Segoe UI",Arial,sans-serif;--blue:#2453dc;--muted:#526681;--line:#dee5ef}
 header{background:#10274b;color:white}header>div,main{max-width:1420px;margin:auto;padding:0 4%}
@@ -23,7 +23,7 @@ footer{padding:18px 0;color:var(--muted);font-size:13px}#log,#chat{overflow-wrap
 @media(max-width:980px){.workspace{grid-template-columns:42% 58%}#log{grid-column:1/-1}#metrics{grid-template-columns:1fr 1fr}.metric{border-bottom:1px solid var(--line)}}
 @media(max-width:660px){.workspace{display:block}#list{max-height:185px}.metric{padding:13px;font-size:13px}.metric b{font-size:25px}.metric small{font-size:12px}h1{font-size:23px}.brand{font-size:18px}.demo{font-size:11px}main>.row{align-items:start;flex-direction:column}.workspace>div{padding:16px}.row{gap:6px}header>div{height:58px}}
 </style>
-<header><div><div class="brand"><svg width="34" height="36" viewBox="0 0 36 36" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="#81aaff" d="M17 2 32 10 17 18 2 10Z M2 10V26L17 34V18 M10 6L25 14"/><path stroke="#6be8c4" d="m22 25 4 4 8-10"/></svg>ParcelCheck</div><span class="demo">Local n8n · Synthetic orders</span></div></header>
+<header><div><div class="brand"><svg width="34" height="36" viewBox="0 0 36 36" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="#81aaff" d="M17 2 32 10 17 18 2 10Z M2 10V26L17 34V18 M10 6L25 14"/><path stroke="#6be8c4" d="m22 25 4 4 8-10"/></svg>ParcelCheck</div><span class="demo">Demo workspace</span></div></header>
 <style>
 button.primary{color:white;background:#2354d8;border-color:#2354d8;font-weight:600}button:disabled{opacity:.6;cursor:wait}
 #reply{margin-top:16px}#reply button{font-size:14px;flex:1;padding:9px}
@@ -33,13 +33,13 @@ button.primary{color:white;background:#2354d8;border-color:#2354d8;font-weight:6
 #reply input{min-width:0;flex:3}.bubble{line-height:1.5}
 #reply .row button:first-child{font-weight:600}
 </style>
-<main><div class="row"><div><h1>Live order desk</h1><p id="sync" class="muted" role="status">Connecting to PostgreSQL…</p></div><button class="primary" id="new">＋ New test order</button></div>
+<main><div class="row"><div><h1>Live order desk</h1><p id="sync" class="muted" role="status">Loading orders…</p></div><button class="primary" id="new">＋ New test order</button></div>
 <section id="metrics"></section>
 <section class="workspace"><div class="inbox">
 <select id="queue" aria-label="Queue"><option value="">All orders</option><option>Review</option><option>Pending</option><option>Booked</option><option>Delivered</option><option>Refused</option><option>Cancelled</option><option>Opted out</option></select>
 <input type="search" id="search" placeholder="Find name, city or order" aria-label="Search orders"><div id="list"></div></div>
 <div id="chat"><div id="conversation"></div>
-<form id="reply" hidden><small>Simulate a customer reply · Local E5</small>
+<form id="reply" hidden><small>Customer reply</small>
 <div class="row"><input id="message" aria-label="Customer message" dir="auto" maxlength="200" placeholder="Change size to XL" required><button class="primary">Send</button></div>
 <div class="row"><button type="button" id="confirm">Confirm order</button><button type="button" id="cancel">Cancel order</button></div>
 </form>
@@ -53,7 +53,7 @@ button.primary{color:white;background:#2354d8;border-color:#2354d8;font-weight:6
 </div><button class="primary" style="margin-top:16px;width:100%">Request fresh confirmation</button>
 </form></div>
 <div id="log"></div></section>
-<footer>Fictional numbers · Local WhatsApp and courier simulators · No external messages or shipments</footer></main>
+<footer>Demo orders only. Messages and courier bookings are simulated.</footer></main>
 <script>
 const el=id=>document.getElementById(id)
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -93,7 +93,7 @@ function render(){
  for(const h of o.history)if(/^(Reply ·|Confirmed |Cancelled|Messaging disabled)/.test(h.label))bubbles.push({...h,pos:o.history.indexOf(h),incoming:true,text:h.label.replace(/^Reply · /,'').replace(/ \(\w+\)$/,'')})
  el('conversation').innerHTML='<h2>#'+esc(o.id)+' · '+esc(o.name)+'</h2><p class="muted">+'+esc(o.phone)+' · '+esc(o.city)+'</p><div class="note">Black hoodie · '+esc(o.size)+' × '+esc(o.qty)+' · '+esc(o.total)+' '+esc(({EG:'EGP',IN:'INR',ES:'EUR'})[o.market])+'<br><small>Revision '+o.revision+' · '+esc(o.state)+'</small></div>'+
  bubbles.sort((a,b)=>a.pos-b.pos).map(b=>'<div class="bubble '+(b.incoming?'':'out')+'"><small>'+esc(b.incoming?o.name:'Store')+' · '+clock(b.at)+'</small><div dir="auto">'+esc(b.text)+'</div></div>').join('')
- el('log').innerHTML='<h2>Decision history</h2><div class="note">'+esc(o.reason||o.ref||o.state)+'</div>'+o.history.map(h=>'<div class="line">'+esc(h.label)+'<small>'+clock(h.at)+'</small></div>').join('')+'<h2>Provider receipts</h2>'+jobs.map(j=>'<p>'+esc(j.payload.kind)+' · '+esc(j.status)+' <small>('+j.attempts+(j.attempts===1?' attempt':' attempts')+')</small></p>').join('')
+ el('log').innerHTML='<h2>Decision history</h2><div class="note">'+esc(o.reason||o.ref||o.state)+'</div>'+o.history.filter(h=>!h.label.startsWith('E5 ·')).map(h=>'<div class="line">'+esc(h.label)+'<small>'+clock(h.at)+'</small></div>').join('')+'<h2>Order activity</h2>'+jobs.map(j=>'<p>'+esc(j.payload.kind)+' · '+esc(j.status)+' <small>('+j.attempts+(j.attempts===1?' attempt':' attempts')+')</small></p>').join('')
 }
 async function refresh(){
  const seq=++readId
@@ -103,18 +103,18 @@ async function refresh(){
   const body=await r.text()
   if(seq!==readId)return
   if(body!==last){data=JSON.parse(body);render();last=body}
-  if(!busy)el('sync').textContent='Local pilot · Updated '+clock(Date.now())
+  if(!busy)el('sync').textContent='Last updated '+clock(Date.now())
  }catch{el('sync').textContent='Disconnected · Showing the last available data'}
 }
 async function simulate(action){
  if(busy)return
  busy=true;readId++
  const id=selected
- el('sync').textContent='Processing in n8n…'
+ el('sync').textContent='Updating order…'
  document.querySelectorAll('button').forEach(b=>b.disabled=true)
  try{
   const r=await fetch('/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id,revision:data?.orders[id]?.revision,text:el('message').value,qty:Number(el('qty').value),size:el('size').value,addressLine:el('address').value.trim()})})
-  if(r.status===503){alert('n8n is starting. Please wait until the editor is ready.');return}
+  if(r.status===503){alert('The order desk is starting. Please wait until the editor is ready.');return}
   if(!r.ok)throw Error()
   selected=(await r.json()).id
   el('search').value='';el('list').scrollTop=0;el('queue').value='';el('message').value='';last=''

@@ -2,96 +2,123 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Try three cash-on-delivery order scenarios with ParcelCheck, a multilingual n8n automation portfolio project.">
-<title>ParcelCheck | Interactive COD demo</title>
+<meta name="theme-color" content="#122844">
+<meta name="description" content="Follow a cash-on-delivery order from customer confirmation to courier booking. Try size changes, address corrections and missed replies.">
+<title>ParcelCheck | Order confirmation</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:#112849;background:#f0f4fb;font:16px/1.5 "Segoe UI",Arial,sans-serif;--blue:#2255d6;--muted:#4f627c;--line:#dce4f0}
-main,nav,footer{margin:auto;width:min(1120px,92%)}
-header{background:#10274b;color:#fff}
-nav,.row,.brand,.links,.buttons,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-nav,.row{justify-content:space-between}
-nav{min-height:72px;padding:12px 0}
-.brand{font-size:23px;font-weight:700;letter-spacing:-1px}
-.links{gap:22px}a,button{font:inherit;font-weight:600;cursor:pointer}
-a{color:inherit;text-underline-offset:4px}
-button{border:1px solid #c8d5e7;background:white;color:#173865;border-radius:8px;padding:10px 15px}
-button:hover{background:#e6eefa}button:focus-visible,a:focus-visible{outline:3px solid #f29c36;outline-offset:3px}
-.links a{font-size:15px;color:#d9e7ff}
-.links button{background:transparent;color:white;border-color:#6981a4;font-size:14px}
-.links button:hover{background:#203e68}
+:root{--ink:#142b44;--dim:#54667a;--line:#dbe3eb;--accent:#1355bd;--blue:#164eaa;--green:#09725a}
+body{margin:0;background:#f4f6f9;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main,nav,footer{width:min(1120px,92%);margin:auto}
+header{background:#122844;color:white}
+nav,.row,.brand,.links,.buttons,.tabs,.title,.product,.identity,.person,.tools,.meta,.ref,footer{display:flex;align-items:center;gap:12px}
+nav,.row,.title,.person,.product,.tools,footer{justify-content:space-between}
+nav{min-height:70px}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.8px;gap:10px}
+.links{gap:25px}
+button,a{display:inline-flex;justify-content:center;align-items:center;gap:8px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+button{border:1px solid #c9d4e0;background:white;color:var(--ink);border-radius:7px;padding:10px 16px}
+button:hover{background:#f1f6fc;border-color:#9cafc5}
+button:focus-visible,a:focus-visible{outline:3px solid #e49320;outline-offset:3px}
+.links a,.links button{color:#f5f8ff;font-size:14px}
+.links button{border:1px solid #64788e;background:transparent;padding:8px 14px}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.links button:hover{background:#233e5c}
+svg{flex:none}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(32px,4.2vw,53px);letter-spacing:-.045em;line-height:1.13;margin:38px 0 12px}
-h2{font-size:21px;letter-spacing:-.025em}h3{font-size:17px}
-p{color:var(--muted)}
-.intro{font-size:18px;max-width:750px}
-.tabs{margin:29px 0 0;gap:5px}
-.tabs button{border:0;border-radius:8px 8px 0 0;background:transparent;padding:13px 19px;color:var(--muted)}
-.tabs [aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:inset 0 3px var(--blue)}
-.tabs button:hover{color:var(--blue)}
-.panel{display:grid;grid-template-columns:1.15fr 1fr;background:white;border-radius:0 13px 13px 13px;box-shadow:0 9px 30px #15366609;overflow:hidden}
-article,aside{padding:28px 30px;min-width:0}
-aside{border-left:1px solid var(--line)}
-small,footer{color:var(--muted);font-size:14px}
-#status,#count{background:#e6efff;color:#184cba;border-radius:6px;font-size:14px;padding:5px 10px;font-weight:600}
-#status[data-state=Review]{color:#86460a;background:#fff0cb}#status[data-state=Booked]{background:#d6f6ec;color:#00614f}
-.product{display:flex;align-items:center;gap:15px;margin:20px 0}
-.product svg{background:#eaf0fa;border-radius:12px}
-#chat{background:#eff4fb;border-radius:10px;display:flex;flex-direction:column;gap:12px;padding:18px;margin-bottom:20px}
-.bubble{padding:11px 16px;background:white;border-radius:4px 15px 15px;align-self:flex-start;max-width:94%}
-.out{align-self:flex-end;background:#dce8ff;border-radius:15px 4px 15px 15px}
-.bubble small{display:block;font-size:12px;font-weight:600;margin-bottom:3px}
-.bubble div{font-size:17px;line-height:1.7}
-#hint{color:#183666;margin-bottom:16px;min-height:45px}
-.buttons{gap:8px}
-.buttons button{font-size:15px}
-.buttons button:first-child{background:var(--blue);color:white;border-color:var(--blue)}
-.buttons button:first-child:hover{background:#1744b9}
-#timeline{list-style:none;padding:0;margin:27px 0}
-li{position:relative;border-left:2px solid #dbe5f5;margin-left:6px;padding:0 0 18px 21px}
-li:last-child{border-color:transparent;padding-bottom:0}
-li:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:#2958d4;border-radius:50%}
-li:last-child:before{background:#00826c;box-shadow:0 0 0 4px #d1f5ed}
-li small{display:block}
-#decision{border-left:4px solid #08ad90;background:#ebfaf6;padding:14px 17px;margin-bottom:18px}
-#decision p{color:#24554f;margin-top:5px}
-.reset{border:0;padding:6px 0;background:none;color:var(--blue)}
-footer{padding:22px 0 35px}
-dialog{border:0;border-radius:15px;padding:18px;width:min(94%,1080px);color:#112849}
-dialog::backdrop{background:#0b1f3bdb}
-video{display:block;margin:12px auto 0;width:100%;max-height:75vh}
-@media(max-width:800px){
- .panel{display:block}aside{border-left:0;border-top:1px solid var(--line)}
- article,aside{padding:20px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;gap:3px}.tabs button{font-size:14px;padding:11px 4px}
- h1{margin-top:26px}.intro{font-size:16px}.links{gap:14px}.links button{padding:7px 12px}
- .product svg{width:60px;height:60px}.buttons button{flex:auto}.brand{font-size:21px}#hint{min-height:auto}
+h1{font-size:clamp(30px,3.2vw,40px);letter-spacing:-.042em;line-height:1.15;font-weight:650}
+h2{font-size:19px;letter-spacing:-.025em;line-height:1.35}
+h3{font-size:16px;letter-spacing:-.01em}
+p,small,footer{color:var(--dim)}small,footer{font-size:13px}
+.title{margin:36px 0 26px;gap:22px;flex-wrap:wrap}
+.title p{font-size:16px;margin-top:8px}
+.tabs{padding:4px;background:#e5ebf2;border-radius:10px;gap:2px}
+.tabs button{border-radius:7px;background:transparent;border:0;padding:9px 16px;color:#465a72;font-size:14px}
+.tabs [aria-pressed=true]{background:white;color:#153e73;box-shadow:0 1px 4px #23395824}
+.tabs button:hover{color:#133a7d}
+.panel{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:22px;align-items:start}
+article,aside{min-width:0;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 4px #19375905;overflow:hidden}
+.person,.tools{border-bottom:1px solid var(--line);min-height:84px;padding:18px 24px}
+#avatar{width:44px;height:44px;border-radius:100%;display:grid;place-items:center;background:#dfeaff;color:#1c4a96;font-size:17px;font-weight:650}
+#status{background:#fff4de;color:#875016;font-weight:600;font-size:13px;padding:5px 11px;border-radius:20px;display:flex;gap:7px;align-items:center}
+#status:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+#status[data-state=Booked]{color:var(--green);background:#e0f5ed}
+#status[data-state=Review],#status[data-state=Cancelled]{color:#9c353b;background:#ffe9ea}
+.product{padding:18px 24px}
+.product svg{background:#eef1f5;border-radius:9px}
+.price{text-align:right}
+.price strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+#chat{display:flex;flex-direction:column;gap:15px;padding:20px 24px;max-height:300px;overflow:auto;background:#f3f7fb;border-block:1px solid #e7edf4;scrollbar-width:thin}
+.bubble{align-self:flex-start;max-width:92%}
+.bubble small{display:block;font-size:12px;font-weight:500;margin-bottom:5px}
+.bubble>div{background:white;border-radius:3px 13px 13px;padding:12px 17px;box-shadow:0 1px 2px #2534550d}
+.bubble.out{align-self:flex-end}
+.out small{text-align:right}
+.out>div{background:#dfeafa;border-radius:13px 3px 13px 13px;color:#163966}
+[lang=ar]{font:17px/1.65 Tahoma,Arial}
+.translation{font-size:13px;color:#425c7c;margin-top:6px;border-top:1px solid #164eaa22;padding-top:6px}
+.response{padding:22px 24px 25px}
+#hint{color:#364b64;margin-bottom:15px}
+.buttons{gap:9px;flex-wrap:wrap}
+.buttons button{font-size:14px;min-height:42px}
+.buttons button:first-child{background:var(--accent);color:white;border-color:var(--accent)}
+.buttons button:first-child:hover{background:#0d4298}
+.buttons [data-action=cancel]{border-color:transparent;color:#8c3338}
+.reset{background:transparent;border:0;color:#48607b;font-size:13px;padding:8px}
+#timeline{list-style:none;margin:24px 26px;padding:0}
+li{position:relative;padding:0 0 20px 30px;display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500}
+li:not(:last-child):before{content:'';position:absolute;left:8px;top:14px;bottom:-4px;background:#dce5ed;width:2px}
+li:last-child{padding-bottom:0}
+li svg{position:absolute;left:0;top:2px}
+li small{font-variant-numeric:tabular-nums;font-weight:400}
+#decision{border-top:1px solid var(--line);padding:20px 24px 24px}
+#decision p{font-size:14px;margin-top:5px;line-height:1.6}
+.ref{padding:18px 24px;background:#f9fafc;border-top:1px dashed #c9d5e1;justify-content:space-between}
+#count{font-weight:600;font-size:14px;display:block}
+.barcode{background:repeating-linear-gradient(90deg,#2d465c 0 2px,transparent 2px 4px,#2d465c 4px 5px,transparent 5px 8px,#2d465c 8px 11px,transparent 11px 13px,#2d465c 13px 14px,transparent 14px 16px,#2d465c 16px 20px,transparent 20px 23px);width:107px;height:29px}
+footer{margin:24px auto 32px;justify-content:flex-start;gap:8px}
+dialog{border:0;border-radius:14px;padding:16px;width:min(94%,1060px);color:var(--ink)}
+dialog::backdrop{background:#0b1f3bdb}video{display:block;margin:12px auto 0;width:100%;max-height:75vh}
+@media(max-width:900px){.title{margin:24px 0 16px;gap:16px}.panel{grid-template-columns:1fr;gap:16px}.tabs{width:100%}.tabs button{flex:1}.tools{min-height:auto}.response{padding-top:16px}}
+@media(max-width:590px){
+ nav{min-height:62px}.brand{font-size:18px;gap:6px}.brand svg{width:26px}.links{gap:12px}.links svg{display:none}.links button,.links a{font-size:13px}.links button{padding:6px 9px}
+ .wide{display:none}.title p{font-size:14px}.tabs button{padding:9px 2px;font-size:13px}
+ .person,.product,.tools,.ref,.response,#decision,#chat{padding:16px}.person{min-height:74px}#avatar{width:35px;height:35px}
+ #status{font-size:12px;padding:5px 8px}.identity{gap:8px}h2{font-size:17px}.price strong{font-size:16px}h3{font-size:15px}.product svg{width:48px;height:48px}
+ .buttons button{padding:9px 10px;flex:auto}.bubble{max-width:100%}.bubble>div{padding:10px 12px}
+ #timeline{margin:18px 16px}footer{align-items:start}footer svg{margin-top:2px}
 }
+@media(max-width:380px){.links{gap:7px}.links a,.links button{font-size:12px}.brand{font-size:17px}.tabs button{font-size:12px}#avatar{display:none}.product svg{width:42px}.price small{font-size:11px}}
 </style>
 <header><nav><div class="brand"><svg width="34" height="36" viewBox="0 0 36 36" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="#81aaff" d="M17 2 32 10 17 18 2 10Z M2 10V26L17 34V18 M10 6L25 14"/><path stroke="#6be8c4" d="m22 25 4 4 8-10"/></svg>ParcelCheck</div>
-<div class="links"><a href="index.html">50-order report</a><button data-action="video">▷ Watch local AI demo · 49s</button></div></nav></header>
+<div class="links"><a href="index.html" aria-label="50-order report"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19H21M9 15V9M14 15V4M19 15v-4"/></svg><span><span class="wide">Order </span>Report</span></a><button data-action="video"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l12 8-12 8Z"/></svg>Walkthrough</button></div></nav></header>
 <main>
-<h1>Should this order ship?</h1>
-<p class="intro">Try a cash-on-delivery order from both sides. Choose a customer response and see when the store can book a courier.</p>
-<div class="tabs" role="group" aria-label="Test scenarios">
+<div class="title"><div><h1>Order confirmation</h1>
+<p>See what happens before a cash-on-delivery order ships.</p></div>
+<div class="tabs" role="group" aria-label="Order scenarios">
 <button data-action="size">Size change</button><button data-action="address">Missing address</button><button data-action="silence">No reply</button>
-</div>
+</div></div>
 <section class="panel">
 <article>
-<div class="row"><h2 id="order"></h2><span id="status"></span></div>
-<div class="product"><svg width="72" height="72" viewBox="0 0 80 80" aria-hidden="true">
-<path d="M26 21Q27 5 40 6Q53 5 54 21L65 26L76 57L66 61L57 43L58 70H22L23 43L14 61L4 57L15 26Z" fill="#152740"/>
+<div class="person"><div class="identity"><div id="avatar" aria-hidden="true"></div><div><h2 id="order"></h2><small id="location"></small></div></div><span id="status" role="status"></span></div>
+<div class="product"><div class="identity"><svg width="62" height="62" viewBox="0 0 80 80" aria-hidden="true">
+<path d="M26 21Q27 5 40 6Q53 5 54 21L65 26L76 57L66 61L57 43L58 70H22L23 43L14 61L4 57L15 26Z" fill="#202731"/>
 <path d="M28 20Q40 10 52 20L40 28Z" fill="#060e20"/><path d="M23 42L22 31M57 42L58 31M26 63L31 52H49L54 63ZM23 66H57" stroke="#516787" fill="none"/>
 <path d="M36 26L34 39M44 26L46 39" stroke="#bfd0df" stroke-width="1.6"/><path d="M44 42L47 45L52 39" stroke="#74e1be" stroke-width="2" fill="none"/></svg>
 <div><h3 id="product"></h3><small id="quote"></small></div></div>
-<div id="chat"></div>
-<p id="hint"></p><div class="buttons" id="actions"></div>
+<div class="price"><strong id="total"></strong><small>Due on delivery</small></div></div>
+<div id="chat" role="log" aria-label="Customer conversation"></div>
+<div class="response"><p id="hint"></p><div class="buttons" id="actions"></div></div>
 </article>
-<aside aria-live="polite"><div class="row"><h2>Store decisions</h2><span id="count"></span></div>
-<ol id="timeline"></ol><div id="decision"></div><button class="reset" data-action="reset">↻ Restart scenario</button></aside>
+<aside aria-live="polite">
+<div class="tools"><h2>Dispatch activity</h2><button class="reset" data-action="reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 118 10 8 8 0 01-7-4M4 4v6h6"/></svg>Restart</button></div>
+<ol id="timeline"></ol><div id="decision"></div>
+<div class="ref"><div><small>Courier</small><span id="count"></span></div><div class="barcode" aria-hidden="true"></div></div>
+</aside>
 </section>
 </main>
-<footer>Browser simulation with fictional orders and preset replies. It runs the order rules from the n8n workflow. The video shows the local AI model. No messages or shipments leave the demo.</footer>
-<dialog aria-label="Recorded local workflow"><div class="row"><h2>Local n8n walkthrough</h2><button data-action="close">Close</button></div>
+<footer><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><span>Interactive demo with sample orders. Messages and courier bookings are simulated.</span></footer>
+<dialog aria-label="Order desk walkthrough"><div class="row"><h2>Order desk walkthrough</h2><button data-action="close">Close</button></div>
 <video preload="none" controls playsinline src="pilot/ParcelCheck.webm"></video></dialog>
 <script>
 function decide($input){
@@ -112,7 +139,12 @@ function step(events){
   if(job.kind==='book'){
    bookings++
    step([{type:'shipping',id:order.id,ref:'PC-'+order.id,status:'booked'}])
-  }else chat.push(['Store',job.text])
+   }else{
+   const address=order.addressLine?' · '+order.addressLine:''
+   const text=order.market==='EG'?'ممكن تأكدي مقاس '+order.size+' قبل الشحن؟':order.market==='ES'?'¿Confirmas el pedido?'+address:job.kind==='reminder'?'A quick reminder, Aarav. Can you confirm your order?':'Hi Aarav, please confirm your order before we ship.'
+   const translation=order.market==='EG'?'Can you confirm size '+order.size+' before we ship?':order.market==='ES'?'Can you confirm your order?'+address:''
+   chat.push(['Store',text,translation,clock])
+  }
  }
 }
 function start(key){
@@ -123,29 +155,44 @@ function start(key){
 function draw(){
  const o=order
  for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',String(b.dataset.action===scenario))
- el('order').textContent='#'+o.id+' · '+o.name
+ el('order').textContent=o.name
+ el('avatar').textContent=o.name[0]
+ el('location').textContent=o.city+' · Order #'+o.id
  el('product').textContent='Black hoodie · '+o.size
- el('quote').textContent=o.city+' · '+o.total+' '+cases[scenario][5]+' · Revision '+o.revision
+ el('quote').textContent='Qty 1 · Revision '+o.revision
+ el('total').textContent=o.total+' '+cases[scenario][5]
  el('status').textContent=o.state
  el('status').dataset.state=o.state
- el('count').textContent=bookings+' booking'+(bookings===1?'':'s')
- el('timeline').innerHTML=o.history.map(h=>'<li>'+h.label+'<small>+'+(h.at>=3600000?Math.floor(h.at/3600000)+'h':Math.floor(h.at/60000)+'m')+'</small></li>').join('')
- el('chat').innerHTML=chat.map(([sender,text])=>'<div class="bubble '+(sender==='Store'?'out':'')+'"><small>'+sender+'</small><div dir="auto">'+text+'</div></div>').join('')
- let options=[]
+ el('count').textContent=bookings?bookings+' booking · '+o.ref:'0 bookings'
+ const entryLabels={
+  'Checkout received':'Order received','Queued summary v1':'Confirmation requested',
+  'Queued reminder v1':'Reminder sent','Queued summary v2':'Updated order sent',
+  'Queued book v1':'Courier requested','Queued book v2':'Courier requested',
+  'Confirmed v1':'Customer confirmed','Confirmed v2':'Customer confirmed the update',
+  'Agent updated address and quote · customer confirmation required':'Agent verified the street address',
+  'Stale button ignored':'Previous confirmation declined',
+  'No reply after 6h':'Added to the call queue',
+  ['Booked PC-'+o.id]:'Courier booked'
+ }
+ const labels=o.history.map(h=>[h.at,h.label.startsWith('Reply ·')?'Customer requested XL':entryLabels[h.label]||h.label])
+ if(duplicate)labels.push([clock,'Duplicate confirmation ignored'])
+ const time=t=>new Date(t+9*3600000+15*60000).toISOString().slice(11,16)
+ el('timeline').innerHTML=labels.map(([at,label])=>'<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#d9f3e9"/><path d="m5.5 9 2.3 2.5 4.8-5" fill="none" stroke="#057457" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>'+label+'<small>'+time(at)+'</small></li>').join('')
+ el('chat').innerHTML=chat.map(([sender,text,translation,at])=>'<div class="bubble '+(sender==='Store'?'out':'')+'"><small>'+sender+' · '+time(at)+'</small><div><div dir="auto" lang="'+(o.market==='EG'?'ar':o.market==='ES'?'es':'en')+'">'+text+'</div>'+(translation?'<div class="translation">'+translation+'</div>':'')+'</div></div>').join('')
+ el('chat').scrollTop=el('chat').scrollHeight
  function explain(title,detail,hint,buttons){
   el('decision').innerHTML='<h3>'+title+'</h3><p>'+detail+'</p>'
   el('hint').textContent=hint
-  options=buttons
+  el('actions').innerHTML=buttons.map(([key,label])=>'<button data-action="'+key+'">'+label+'</button>').join('')
  }
- if(o.state==='Booked')explain(o.ref+' · Mock courier',duplicate?'The second click created no new shipment.':'The customer approved the current quote and the address check passed.',duplicate?'The booking count stayed at one. Try another scenario.':'What if the customer taps twice?',duplicate?[['reset','Start again']]:[['duplicate','Repeat confirmation']])
- else if(o.state==='Cancelled')explain('Order closed','The customer cancelled before dispatch.','No courier request was created.',[['reset','Start again']])
- else if(o.state==='Review'&&scenario==='address')explain('Dispatch on hold','Lucía confirmed, but the street address is incomplete.','Act as the agent. Verify the address and request a fresh confirmation.',[['fix','Add Calle Demo 14']])
- else if(o.state==='Review')explain('Call queue','The order needs a person after six hours of silence.','The store sent a single reminder and kept the order on hold.',[['reset','Start again']])
- else if(scenario==='silence')explain('Waiting for a reply',o.reminded?'The reminder has been sent. The next step is a call.':'The store waits two hours before reminding the customer.','Advance the demo clock without replying.',o.reminded?[['escalate','Jump to 6 hours']]:[['remind','Jump to 2 hours']])
- else if(o.revision>1)explain(stale?'Old button rejected':'New confirmation required',stale?'The old button belonged to revision 1. Only revision 2 can release the order.':'The previous quote has expired. Try its old confirmation button.',stale?'Approve the revised order to continue.':'The store sent an updated summary.',[...(!stale?[['stale','Try old button']]:[]),['confirm','Confirm revision 2']])
- else explain('Awaiting confirmation',scenario==='size'?'A size change invalidates the first quote. The customer must approve the new size.':'An order needs both customer approval and a usable address.',scenario==='size'?'Mariam wants XL instead of L. Send her request in Egyptian Arabic.':'Lucía confirms an order with a missing street address.',[...(scenario==='size'?[['edit','Request XL']]:[]),['confirm','Confirm order'],['cancel','Cancel']])
- document.querySelector('.reset').hidden=options.some(([action])=>action==='reset')
- el('actions').innerHTML=options.map(([key,label])=>'<button data-action="'+key+'">'+label+'</button>').join('')
+ const restart=[['again','Start again']]
+ if(o.state==='Booked')explain('Ready for dispatch',duplicate?'The second confirmation matched the existing booking.':'The customer approved the current order and the delivery address is complete.',duplicate?'Only one courier booking was created.':'Try confirming twice to check for duplicate bookings.',duplicate?restart:[['duplicate','Repeat confirmation']])
+ else if(o.state==='Cancelled')explain('Order closed','The order was cancelled before dispatch.','No courier booking was created.',restart)
+ else if(o.state==='Review'&&scenario==='address')explain('Street address required','Lucía confirmed her order, but the courier needs a street address.','Add the address the agent verified with Lucía.',[['fix','Add Calle Demo 14']])
+ else if(o.state==='Review')explain('Follow up by phone','The store will hold the order until an agent reaches Aarav.','Aarav hasn’t replied after six hours.',restart)
+ else if(scenario==='silence')explain('Waiting for Aarav',o.reminded?'If there’s still no reply after six hours, an agent will call.':'The store sends one reminder after two hours.','Advance the clock to see how the team follows up.',o.reminded?[['escalate','Skip to 6 hours']]:[['remind','Skip to 2 hours']])
+ else if(o.revision>1)explain(stale?'Previous approval expired':'Waiting for a new confirmation',stale?'The original button belongs to the earlier order. Dispatch is still on hold.':'The change invalidated the first confirmation link.',stale?'Confirm the updated order to continue.':'Try the old link or approve the updated order.',[...(!stale?[['stale','Try old link']]:[]),['confirm','Confirm update']])
+ else explain('Awaiting confirmation',scenario==='size'?'If Mariam changes the size, she’ll need to confirm the updated order before it ships.':'The store checks the address before booking a courier.',scenario==='size'?'Mariam would like an XL. How should she reply?':'Lucía left the street address blank. What happens if she confirms?',[...(scenario==='size'?[['edit','Request XL']]:[]),['confirm',scenario==='size'?'Keep size L':'Confirm order'],['cancel','Cancel order']])
 }
 const dialog=document.querySelector('dialog'),video=document.querySelector('video')
 dialog.onclose=()=>video.pause()
@@ -155,7 +202,7 @@ document.addEventListener('click',event=>{
  const a=button.dataset.action
  if(a==='video'){dialog.showModal();video.play().catch(()=>{});return}
  if(a==='close'){dialog.close();return}
- if(a in cases||a==='reset')start(a==='reset'?scenario:a)
+ if(a in cases||a==='reset'||a==='again')start(a in cases?a:scenario)
  else {
   const {id,name,phone,revision}=order
   clock+=60000
@@ -163,8 +210,8 @@ document.addEventListener('click',event=>{
   else if(a==='fix')step([{type:'agent',id,revision,addressLine:'Calle Demo 14',size:'L',qty:1}])
   else {
    const action=['stale','duplicate'].includes(a)?'confirm':a
-   const text=a==='edit'?'عايز أغير المقاس XL':a==='cancel'?'Cancel':a==='stale'?'Confirm revision 1':scenario==='address'?'Confirmar':'أكد الأوردر'
-   chat.push([name,text])
+   const text=a==='edit'?'عايزة أغيّر المقاس لـ XL':a==='cancel'?(scenario==='address'?'Cancelar':'إلغاء الطلب'):scenario==='address'?'Confirmar':'تأكيد الطلب'
+   chat.push([name,text,a==='edit'?'I’d like size XL instead.':a==='cancel'?'Cancel my order':a==='stale'?'Confirm original order':'Confirm order',clock])
    if(a==='stale')stale=true
    if(a==='duplicate')duplicate=true
    step([{type:'reply',id,phone,action,revision:a==='stale'?1:revision,size:'XL',text:a==='edit'?text:''}])

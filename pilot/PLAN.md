@@ -9,7 +9,7 @@ Local scope approved. Only synthetic records and local test providers. No live c
 
 The approved replay remains independent. Use a single synthetic store and a serialized state snapshot for this small pilot. The service adapters handle transport, persistence and provider receipts. n8n owns order policy. Production work requires a separate load test, real API contract tests, operator authorization, retention, monitoring and key management.
 
-## Local AI and operator completion
+## Customer replies and operator review
 
 - [x] Run multilingual E5 on CPU with pinned weights, private networking and a verification script.
 - [x] Gate proposals in n8n. Test negated requests, missing predictions and invalid attempts to release bookings.

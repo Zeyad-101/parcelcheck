@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ParcelCheck · COD operations</title>
+<title>ParcelCheck · Order report</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#112443;font:15px/1.45 "Segoe UI",Arial,sans-serif;--blue:#2453dc;--muted:#526681;--line:#dee5ef}
-header{background:#10274b;color:white}header>div,main{max-width:1420px;margin:auto;padding:0 4%}
-header>div,.row,.brand,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{height:70px}.brand{font-size:22px;font-weight:700;letter-spacing:-.8px}.demo{font-size:13px;color:#ddedff}.demo:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffc065;margin-right:8px}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#112443;font:15px/1.45 "Segoe UI",Arial,sans-serif;--blue:#2453dc;--muted:#526681;--line:#dee5ef}
+header{background:#122844;color:white}header>div,main{max-width:1420px;margin:auto;padding:0 4%}
+header>div,.row,.brand,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{height:70px}.brand{font-size:22px;font-weight:700;letter-spacing:-.8px}header a{font-size:14px;color:white;text-decoration:none}header a:hover{text-decoration:underline}
 main{padding-block:28px}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:17px}small,.muted{font-size:13px;color:var(--muted)}
 button,select,input{font:inherit;color:inherit;background:white;border:1px solid #ced9e8;border-radius:8px;padding:9px 13px;min-width:0}button,select{cursor:pointer}button:hover{background:#f3f7ff}:focus-visible{outline:3px solid #5788ff;outline-offset:-3px}
 section{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -23,8 +23,8 @@ footer{padding:18px 0;color:var(--muted);font-size:13px}#log,#chat{overflow-wrap
 @media(max-width:980px){.workspace{grid-template-columns:42% 58%}#log{grid-column:1/-1}#metrics{grid-template-columns:1fr 1fr}.metric{border-bottom:1px solid var(--line)}}
 @media(max-width:660px){.workspace{display:block}#list{max-height:185px}.metric{padding:13px;font-size:13px}.metric b{font-size:25px}.metric small{font-size:12px}h1{font-size:23px}.brand{font-size:18px}.demo{font-size:11px}main>.row{align-items:start;flex-direction:column}.workspace>div{padding:16px}.row{gap:6px}header>div{height:58px}}
 </style>
-<header><div><div class="brand"><svg width="34" height="36" viewBox="0 0 36 36" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="#81aaff" d="M17 2 32 10 17 18 2 10Z M2 10V26L17 34V18 M10 6L25 14"/><path stroke="#6be8c4" d="m22 25 4 4 8-10"/></svg>ParcelCheck</div><span class="demo">Simulation · Synthetic orders</span></div></header>
-<main><div class="row"><div><h1>COD operations</h1><p class="muted">Order decisions and delivery outcomes</p></div>
+<header><div><div class="brand"><svg width="34" height="36" viewBox="0 0 36 36" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke="#81aaff" d="M17 2 32 10 17 18 2 10Z M2 10V26L17 34V18 M10 6L25 14"/><path stroke="#6be8c4" d="m22 25 4 4 8-10"/></svg>ParcelCheck</div><a href="demo.html">← Back to orders</a></div></header>
+<main><div class="row"><div><h1>Order report</h1><p class="muted">50 sample orders · Simulated messages and delivery outcomes</p></div>
 <select id="market" aria-label="Market"><option value="">All markets</option><option value="EG">Egypt · EGP</option><option value="IN">India · INR</option><option value="ES">Spain · EUR</option></select></div>
 <section id="metrics"></section>
 <section class="workspace"><div class="inbox">
@@ -45,7 +45,7 @@ function summary(rows){
   const pct=d?Math.round(n/d*1000)/10:0
   return '<div class="metric">'+title+'<b>'+(rate?(d?pct+'%':'—'):n)+'</b><small>'+label+'</small><div class="bar"><div style="width:'+pct+'%;background:'+color+'"></div></div></div>'
  }
- el('metrics').innerHTML=metric('COD orders',rows.length,orders.length,'Of '+orders.length+' in replay','#2855d7')+
+ el('metrics').innerHTML=metric('COD orders',rows.length,orders.length,'Out of '+orders.length+' sample orders','#2855d7')+
  metric('Confirmed',confirmed,rows.length,confirmed+' of '+rows.length+' orders','#0a947b',true)+
  metric('Needs review',review,rows.length,'Waiting for an agent','#df9016')+
  metric('Refusal rate',refused,closed,closed?refused+' of '+closed+' final outcomes':'No final outcomes','#d65570',true)
@@ -53,7 +53,7 @@ function summary(rows){
  el('foot').textContent='Cancellations including reopened cases · '+(Object.entries(reasons).map(([k,v])=>k+' ('+v.length+')').join(' · ')||'None')+'.   Refusal rate uses delivered and refused shipments only.'
 }
 function show(o){
- el('chat').innerHTML=o?'<div class="row"><h2>#'+o.id+' · '+o.name+'</h2>'+tag(o)+'</div><p class="muted">'+o.city+' · '+o.total+' '+o.currency+' · Size '+o.size+'</p><br><small>WhatsApp replay · Simulated replies</small>'+
+ el('chat').innerHTML=o?'<div class="row"><h2>#'+o.id+' · '+o.name+'</h2>'+tag(o)+'</div><p class="muted">'+o.city+' · '+o.total+' '+o.currency+' · Size '+o.size+'</p><br><small>Customer conversation</small>'+
  (o.messages.map(m=>'<div class="bubble '+(m.incoming?'':'out')+'"><small>'+(m.incoming?o.name:'Store')+' · '+time(m.at)+'</small><div dir="auto" lang="'+({EG:'ar',ES:'es',IN:'en'})[o.market]+'">'+esc(m.text)+'</div></div>').join('')||'<p class="note">No messages sent</p>'):'No matching orders. Try clearing the search or changing the queue.'
  el('log').innerHTML=o?'<h2>Decision history</h2><div class="note">'+(o.reason?'Agent review · '+o.reason:o.bookings[0]?'Mock shipment · '+o.bookings[0]:'No shipment · '+o.state)+'</div>'+o.history.map(h=>'<div class="line">'+esc(h.label)+'<small>'+time(h.at)+'</small></div>').join(''):''
  document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.value)===o?.id)))

@@ -32,7 +32,7 @@ for(const page of ['demo.html','index.html','dist/index.html','dist/report.html'
 }
 assert.deepEqual(readdirSync('dist').sort(),['ParcelCheck.webm','index.html','report.html'])
 assert.ok(readFileSync('dist/ParcelCheck.webm').equals(readFileSync('pilot/ParcelCheck.webm')))
-assert.equal(read('dist/report.html'),read('index.html'))
+assert.equal(read('dist/report.html'),read('index.html').replace('href="demo.html"','href="index.html"'))
 for(const doc of ['README.md','pilot/README.md','portfolio/CASE-STUDY.md']){
   for(const [,path] of read(doc).matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)){
     if(!path.startsWith('http'))assert.ok(existsSync(resolve(dirname(doc),path)),doc+' references '+path)

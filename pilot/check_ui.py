@@ -15,7 +15,7 @@ with sync_playwright() as p:
     page.fill("#message","عايز اغير المقاس XL")
     page.click("#reply .primary")
     page.wait_for_selector("#conversation:has-text('Revision 2')")
-    page.wait_for_selector("#log:has-text('E5 · edit')")
+    assert any(h['label'].startswith('E5 · edit') for o in page.request.get('http://127.0.0.1:5687/report').json()['orders'].values() if o['id'] in page.inner_text('#conversation') for h in o['history'])
     page.click("#confirm")
     page.wait_for_selector("#conversation:has-text('Booked')")
     page.click("#new")

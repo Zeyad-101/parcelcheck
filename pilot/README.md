@@ -4,7 +4,7 @@ Open [the local desk](http://127.0.0.1:5687/) and [the n8n editor](http://127.0.
 
 ## Start and show the pilot
 
-[Watch the 49-second walkthrough](ParcelCheck.webm). The recording shows the live local workflow with synthetic orders. The Spanish message demonstrates an address hold on an Egyptian test order. All outbound activity stays in the simulator.
+[Watch the order desk walkthrough](ParcelCheck.webm). The recording shows the live local workflow with synthetic orders. The Spanish message demonstrates an address hold on an Egyptian test order. All outbound activity stays in the simulator.
 
 On Windows with Node 24 and Docker Desktop running, open PowerShell at the repository root and run `./pilot/Start-ParcelCheck.ps1`. First launch needs internet to download the verified model files and container dependencies. It creates fresh secrets and seeds eight examples only when the desk is empty. The local containers restart with Docker unless explicitly stopped. If PowerShell execution policy blocks the script, use the individual commands below in an authorized environment.
 
@@ -20,7 +20,7 @@ On Windows with Node 24 and Docker Desktop running, open PowerShell at the repos
 
 ## Reproduce from the repository root
 
-Requires Node 24 and Docker Compose. Tested on Windows using n8n 3.5.6 and PostgreSQL 16.10. Compose pins the tested n8n image by digest because the adapter uses its bundled pg dependency. Set COD_IMAGE to override it. The local AI service uses a separate Python container.
+Requires Node 24 and Docker Compose. Tested on Windows using n8n 3.5.6 and PostgreSQL 16.10. Compose pins the tested n8n image by digest because the adapter uses its bundled pg dependency. Set COD_IMAGE to override it. The local language service uses a separate Python container.
 
 ```powershell
 ./pilot/setup-model.ps1
@@ -55,5 +55,5 @@ Use a separate staging deployment. Do not forward public webhooks to this test h
 
 1. Obtain a Shopify development store, app signing secret and least-privilege Admin API access for the approved store operations. Verify [Shopify webhook deliveries](https://shopify.dev/docs/apps/build/webhooks/verify-deliveries). Integrate actual order state, inventory, repricing, consent, cancellation and write-back.
 2. Set up a [Meta WhatsApp developer app](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started), test sender, verified recipient you control, WABA ID, phone number ID, access token, app secret and webhook verification token. Use a dedicated HTTPS callback with [Meta verification](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/), approved templates and opt-in records. Replace the simulated outbox with the real API and delivery callbacks. Never use fabricated numbers for external sends.
-3. Optional hosted AI requires a provider project and API key. Evaluate on independent redacted samples in shadow mode. Keep final release deterministic. A courier sandbox needs a test account, credentials and its actual booking, lookup and callback contract.
+3. An optional hosted language service requires a provider project and API key. Evaluate on independent redacted samples in shadow mode. Keep final release deterministic. A courier sandbox needs a test account, credentials and its actual booking, lookup and callback contract.
 4. Harden storage and operations. Replace the whole-store snapshot and unbounded message history with per-order transactions, indexed scheduled jobs and retention limits. Use least-privilege database roles, encryption, authenticated operator access, rate limits, consent and audit logs, backups, monitored retries and a dead-letter queue. Test concurrent cancellation, late delivery events, provider outages and recovery. Add authenticated agent ownership, rejection, scheduling and escalation controls. Verify store-specific reporting against actual outcomes. Do not enable production traffic until these checks pass.
